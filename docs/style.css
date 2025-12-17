@@ -1,0 +1,241 @@
+/* GENERAL STYLES */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #e0f0ff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* NAVIGATION */
+.navigation {
+    text-align: center;
+    padding: 15px 0;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+.navigation a {
+    text-decoration: none;
+    margin: 0 10px;
+    color: #0077cc;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #005fa3;
+}
+
+/* 2-COLUMN LAYOUT USING FLEXBOX */
+.layout {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 30px auto;
+    gap: 20px;
+    padding: 0 10px;
+}
+
+/* LEFT AND RIGHT COLUMN CARDS */
+.left-column, .right-column {
+    background: #ffffff;
+    border-radius: 2px;
+    padding: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex: 1 1 45%;
+}
+
+/* PROFILE SECTION */
+.profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile img {
+    width: 300px;
+    border: 2px solid #0077cc;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+.profile h2 {
+    margin: 5px 0;
+}
+
+.profile i {
+    color: #555;
+}
+
+/* CONTACT AND SKILLS */
+.contact, .skills, .experience, .about-me, .message-form {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.label {
+    font-weight: bold;
+}
+
+/* Align contact info */
+.contact p {
+    margin: 5px 0;
+}
+
+/* Remove the vertical blue line before headings */
+h2 {
+    border-left: none;
+    padding-left: 0;
+    margin-bottom: 15px;
+    color: #0077cc;
+}
+
+/* LIST STYLING */
+ul {
+    padding-left: 20px;
+    list-style-type: disc;
+}
+
+/* ABOUT ME PARAGRAPH */
+.about-me p {
+    text-align: justify;
+    line-height: 1.6;
+}
+
+/* MESSAGE FORM */
+.message-form input[type="text"],
+.message-form input[type="email"],
+.message-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.message-form input[type="text"]:focus,
+.message-form input[type="email"]:focus,
+.message-form textarea:focus {
+    border-color: #0077cc;
+    box-shadow: 0 0 8px rgba(0,119,204,0.3);
+    outline: none;
+}
+
+.message-form input[type="submit"] {
+    padding: 12px 25px;
+    border: none;
+    background: #0077cc;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.message-form input[type="submit"]:hover {
+    background: #005fa3;
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    margin: 40px 0;
+    font-weight: bold;
+    color: #555;
+}
+
+/* BUTTON STYLING */
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #005fa3;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* DARK MODE STYLES */
+body.dark-mode {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
+
+body.dark-mode .navigation {
+    background-color: #2d2d2d;
+}
+
+body.dark-mode .navigation a {
+    color: #64b5f6;
+}
+
+body.dark-mode .navigation a:hover {
+    color: #90caf9;
+}
+
+body.dark-mode .left-column,
+body.dark-mode .right-column {
+    background-color: #2d2d2d;
+    color: #e0e0e0;
+}
+
+body.dark-mode h2 {
+    color: #64b5f6;
+}
+
+body.dark-mode .profile i {
+    color: #b0bec5;
+}
+
+body.dark-mode .message-form input[type="text"],
+body.dark-mode .message-form input[type="email"],
+body.dark-mode .message-form textarea {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+    border-color: #555;
+}
+
+body.dark-mode .message-form input[type="text"]:focus,
+body.dark-mode .message-form input[type="email"]:focus,
+body.dark-mode .message-form textarea:focus {
+    border-color: #64b5f6;
+    box-shadow: 0 0 8px rgba(100, 181, 246, 0.3);
+}
+
+body.dark-mode button {
+    background-color: #64b5f6;
+}
+
+body.dark-mode button:hover {
+    background-color: #90caf9;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+    }
+    .left-column, .right-column {
+        flex: 1 1 100%;
+    }
+}

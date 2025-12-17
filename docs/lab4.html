@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Lab 3</title>
+    <script src="billones.js" defer></script>
+    <style>
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #e0f0ff;
+            color: #333;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+            font-size: 12px;
+        }
+
+        body.dark-mode {
+            background-color: #1e1e1e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .navigation {
+            background-color: #2d2d2d;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+
+        body.dark-mode .navigation a {
+            color: #64b5f6;
+        }
+
+        body.dark-mode .navigation a:hover {
+            color: #90caf9;
+        }
+
+        body.dark-mode .left-column,
+        body.dark-mode .right-column {
+            background-color: #2d2d2d;
+            color: #e0e0e0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        body.dark-mode h2 {
+            color: #64b5f6;
+        }
+
+        body.dark-mode .profile i {
+            color: #b0bec5;
+        }
+
+        body.dark-mode .message-form input[type="text"],
+        body.dark-mode .message-form input[type="email"],
+        body.dark-mode .message-form textarea {
+            background-color: #3a3a3a;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode .message-form input[type="text"]:focus,
+        body.dark-mode .message-form input[type="email"]:focus,
+        body.dark-mode .message-form textarea:focus {
+            border-color: #64b5f6;
+            box-shadow: 0 0 8px rgba(100, 181, 246, 0.3);
+        }
+
+        body.dark-mode button {
+            background-color: #64b5f6;
+            border-color: #64b5f6;
+        }
+
+        body.dark-mode button:hover {
+            background-color: #90caf9;
+            border-color: #90caf9;
+        }
+
+        body.dark-mode .footer {
+            color: #b0bec5;
+        }
+
+        .navigation {
+            text-align: center;
+            padding: 15px 10px;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .navigation h2 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        body.dark-mode .navigation h2 {
+            color: #e0e0e0;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            margin: 0 10px;
+            color: #0077cc;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .navigation a:hover {
+            color: #005fa3;
+        }
+
+        /* Navigation buttons - smaller size */
+        .navigation button {
+            padding: 5px 10px;
+            margin: 3px;
+            font-size: 11px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background-color: #0077cc;
+            color: white;
+            border: 2px solid #0077cc;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+            border-color: #005fa3;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        
+        .layout {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 30px auto;
+            gap: 20px;
+            padding: 0 10px;
+        }
+
+     
+        .left-column, .right-column {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex: 1 1 45%;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile img {
+            width: 300px;
+            height: 300px;
+            border: 3px solid #0077cc;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+            object-fit: cover;
+        }
+
+        body.dark-mode .profile img {
+            border-color: #64b5f6;
+        }
+
+        .profile img:hover {
+            transform: scale(1.05);
+        }
+
+        .profile h2 {
+            margin: 10px 0 5px 0;
+            color: #0077cc;
+            font-size: 28px;
+        }
+
+        body.dark-mode .profile h2 {
+            color: #64b5f6;
+        }
+
+        .profile i {
+            color: #555;
+            display: block;
+            margin: 5px 0 15px 0;
+            font-style: normal;
+            font-size: 18px;
+        }
+
+        body.dark-mode .profile i {
+            color: #b0bec5;
+        }
+
+      
+        .contact, .skills, .experience, .about-me, .message-form {
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            margin: 8px 0;
+        }
+
+        h2 {
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 15px;
+            color: #0077cc;
+            font-size: 24px;
+        }
+
+        body.dark-mode h2 {
+            color: #64b5f6;
+        }
+
+        ul {
+            padding-left: 20px;
+            list-style-type: disc;
+        }
+
+        ul li {
+            margin: 8px 0;
+        }
+
+        .about-me p {
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .message-form input[type="text"],
+        .message-form input[type="email"],
+        .message-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .message-form input[type="text"]:focus,
+        .message-form input[type="email"]:focus,
+        .message-form textarea:focus {
+            border-color: #0077cc;
+            box-shadow: 0 0 8px rgba(0,119,204,0.3);
+            outline: none;
+        }
+
+        .message-form input[type="submit"] {
+            padding: 12px 25px;
+            border: 2px solid #0077cc;
+            background: #0077cc;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.2s ease;
+            font-size: 16px;
+        }
+
+        .message-form input[type="submit"]:hover {
+            background: #005fa3;
+            border-color: #005fa3;
+            transform: translateY(-2px);
+        }
+
+       
+        .char-counter {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .char-counter-green {
+            color: green;
+        }
+
+        .char-counter-orange {
+            color: orange;
+        }
+
+        .char-counter-red {
+            color: red;
+        }
+
+      
+        .footer {
+            text-align: center;
+            margin: 40px 0;
+            font-weight: bold;
+            color: #555;
+        }
+
+        body.dark-mode .footer {
+            color: #b0bec5;
+        }
+
+      
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 2px solid #0077cc;
+            opacity: 0.3;
+        }
+
+        body.dark-mode hr {
+            border-top-color: #64b5f6;
+        }
+
+      
+        @media (max-width: 900px) {
+            .layout {
+                flex-direction: column;
+            }
+            .left-column, .right-column {
+                flex: 1 1 100%;
+                padding: 30px;
+            }
+            
+            .profile img {
+                width: 200px;
+                height: 200px;
+            }
+
+            button {
+                padding: 8px 12px;
+                margin: 3px;
+                font-size: 12px;
+            }
+        }
+
+        .greeting {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #f0f8ff;
+            border-left: 4px solid #0077cc;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #0077cc;
+        }
+
+        body.dark-mode .greeting {
+            background-color: #2d2d2d;
+            border-left-color: #64b5f6;
+            color: #64b5f6;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="navigation">
+    <h2>
+        <a href="index.html">Home</a> |
+        <a href="lab2.html">Lab 2</a> |
+        <a href="lab3.html">Lab 3</a> |
+        <a href="lab4.html">Lab 4</a>
+    </h2>
+    <button id="themeBtn">Toggle Dark Mode</button>
+    <button id="increaseFontBtn">Increase Font Size</button>
+    <button id="decreaseFontBtn">Decrease Font Size</button>
+</div>
+<hr>
+
+
+<div class="greeting" id="greeting"></div>
+
+
+<div class="layout">
+   
+    <div class="left-column">
+        <div id="home" class="profile">
+            <img id="profilePic" src="src/Image.jpg" alt="Profile Image">
+            <h2>Gerald K. Billones</h2>
+            <i id="jobTitle">IT Student</i>
+            <button id="editJobBtn">Edit Job Title</button>
+        </div>
+        <hr>
+        <div class="contact">
+            <h2>Contact</h2>
+            <p><b>Contact Number: </b> 0977654983</p>
+            <p><b>Email: </b> geraldbillones76@gmail.com</p>
+        </div>
+
+        <!-- Skills Section -->
+        <div id="skillsSection" class="skills">
+            <h2>Skills</h2>
+            <button id="toggleSkillsBtn">Hide Skills</button>
+            <ul id="skillsList">
+                <li>Wireframing</li>
+                <li>Basic Prototyping</li>
+                <li>Low-Fidelity Layouts</li>
+                <li>UI/UX Design</li>
+                <li>Web Development</li>
+            </ul>
+        </div>
+        <hr>
+    </div>
+
+  
+    <div class="right-column">
+        <div id="about" class="about-me">
+            <h2>About Me</h2>
+            <p>
+                Hi! I am Gerald Billones an aspiring UI/UX Designer who loves
+                creating simple and clean design. I enjoy learning and improving my 
+                skills everyday. My goal is to design experiences that feel smooth, 
+                modern, and meaningful. I'm passionate about web technologies and 
+                creating beautiful, user-friendly interfaces.
+            </p>
+        </div>
+
+   
+        <div class="experience">
+            <h2>Experience</h2>
+            <ul>
+                <li>Created simple UI layouts and wireframes using Figma</li>
+                <li>Designed basic mobile app mockups for school projects</li>
+                <li>Practiced creating prototypes for simple user flows</li>
+                <li>Collaborated on web design projects with classmates</li>
+            </ul>
+        </div>
+        <hr>
+
+        <div class="message-form">
+            <h2>Message Me</h2>
+            <form id="contactForm" action="submit" method="post">
+                <p>
+                    <label for="nameField"><b>Name:</b></label><br>
+                    <input type="text" id="nameField" name="name" placeholder="Enter your name">
+                </p>
+                <p>
+                    <label for="emailField"><b>Email:</b></label><br>
+                    <input type="email" id="emailField" name="email" placeholder="Enter your email">
+                </p>
+                <p>
+                    <label for="msgBox"><b>Your Message:</b></label><br>
+                    <textarea id="msgBox" name="message" rows="5" maxlength="200" placeholder="Enter your message here"></textarea><br>
+                    <small>Characters remaining: <span id="counter">200</span></small>
+                </p>
+                <p>
+                    <input type="submit" value="✉️ Send Message">
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+<hr>
+
+<div class="footer">
+    <p><strong>WebProg - Web Programming 2025</strong></p>
+    <p id="dateDisplay"></p>
+</div>
+
+</body>
+</html>
